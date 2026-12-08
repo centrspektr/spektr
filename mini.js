@@ -88,7 +88,8 @@ function openSup(){var f=$('#fSup');if(f)f.click()}
 /* ---------- главная ---------- */
 var dv=($('#fDev')&&$('#fDev').textContent.split('.')[0])||'Время - главная ценность';
 var home=document.createElement('section');home.className='mnhome';home.setAttribute('aria-label','СПЕКТР');
-home.innerHTML='<div class="mnnow mnhx"><b class="mnclk">--:--</b><i></i><span class="mncap mndn"></span></div>'+
+home.innerHTML='<div class="mnvid" aria-hidden="true"></div>'+
+ '<div class="mnnow mnhx"><b class="mnclk">--:--</b><i></i><span class="mncap mndn"></span></div>'+
  '<div class="mncap mnhx">Ресурсный центр</div>'+
  '<div class="mnttlw"><div class="mnlt"><span class="rays"></span><span class="dot"></span></div><h1 class="mnttl">СПЕКТР</h1></div>'+
  '<div class="mnbar2"></div>'+
@@ -98,6 +99,16 @@ home.innerHTML='<div class="mnnow mnhx"><b class="mnclk">--:--</b><i></i><span c
  '<div class="mnhl mnhx"><a class="mnul" href="https://centrspektr.fun" target="_blank" rel="noopener">Сайт центра</a><button class="mnul" type="button" data-sup>Поддержать</button></div>'+
  '<p class="mndv mnhx"></p>';
 $('.mndv',home).textContent=dv+'.';
+/* видеофон: свой файл fon.mp4, без звука; не грузим при экономии трафика, медленной сети и reduced-motion */
+(function(){var box=$('.mnvid',home),cn=navigator.connection||{};
+ if(!document.documentElement.hasAttribute('data-vfon')||RED||cn.saveData||/(^|-)2g|3g/.test(cn.effectiveType||''))return;
+ var v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';v.disablePictureInPicture=true;v.tabIndex=-1;
+ v.src='fon.mp4';box.appendChild(v);
+ v.addEventListener('playing',function(){box.classList.add('on')});
+ var vis=true;function upd(){if(vis&&!document.hidden){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}
+ if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;upd()}).observe(home);
+ document.addEventListener('visibilitychange',upd);upd();
+})();
 B.insertBefore(home,menu.nextSibling);
 
 /* ---------- шапка кружковой деятельности ---------- */
